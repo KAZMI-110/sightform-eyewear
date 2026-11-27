@@ -336,12 +336,10 @@ footer{position:relative;z-index:5;padding:14vh 7vw 28px;overflow:hidden}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.promise{grid-template-columns:repeat(2,1fr)}.links{display:none}}
 @media (max-width:760px){
   #rail{display:none}
-  .co,.stat,.partcard,.lensbar,.buybar,.card,nav.scrolled,.naked{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.9)}
-  nav.scrolled{background:rgba(236,233,225,.94)}
   .scene{height:150vh} #frame{height:220vh} #anatomy{height:300vh} #lens{height:240vh}
   .stick{padding:0 5vw}
-  h1{font-size:36px;line-height:1.04} h1 br{display:none}
-  #hero .stick{padding-bottom:4vh;gap:16px}
+  h1{font-size:clamp(32px,9vw,42px);line-height:1.02} h1 br{display:none}
+  #hero .stick{padding-bottom:4.5vh;gap:16px}
   #hero .ctas{flex-direction:column;width:100%;max-width:340px;gap:10px}
   #hero .ctas .btn{width:100%;height:48px}
   .scroll-cue{display:none}
@@ -349,12 +347,19 @@ footer{position:relative;z-index:5;padding:14vh 7vw 28px;overflow:hidden}
   #frame .lead,#anatomy .lead{display:none}
   .meter b{font-size:52px} .meter span{font-size:22px}
   .partcard{padding:14px 16px;border-radius:18px}.pc-top b{font-size:32px}.partcard h3{font-size:17px}.partcard p{font-size:13px;line-height:1.45}.partcard dl{margin-top:10px;padding-top:10px}.partcard dd{font-size:13.5px}
-  .win{inset:8.5vh 3vw 3vh;border-radius:20px}
+  .win{inset:8.5vh 3vw 3vh;border-radius:22px}
+  .s0,.s1{padding:44px 18px 18px}
+  .s0 .mast{font-size:10px;letter-spacing:.14em}
+  .s0 h3{font-size:28px;margin:14px 0 12px}
+  .s0 .cols{columns:1;font-size:13px;line-height:1.5}
+  .s1{grid-template-columns:1fr}.s1 .side{display:none}.s1 .clock{font-size:40px}.s1 .sub{margin:6px 0 18px;font-size:13.5px}
+  .s2 .word{top:44px;left:18px;font-size:32px}
+  .naked{right:12px;top:12px;font-size:10.5px;padding:5px 10px}
+  #callouts text{font-size:9px;letter-spacing:.04em}
   #lens .stick{padding:8.5vh 3vw 3vh}
   .lensbar{grid-template-columns:1fr;gap:10px;margin:0 8px 8px;padding:14px;border-radius:18px}
   .lensbar h2{font-size:22px}.modes{width:100%}.modes button{flex:1;justify-content:center;padding:8px 6px;font-size:12px}
   .mode-desc{font-size:12.5px;margin-top:6px}
-  .s0 .cols{columns:1;font-size:13px}.s1{grid-template-columns:1fr}.s1 .side{display:none}
   .co{font-size:11px;padding:4px 10px 4px 4px}.co .ic{width:20px;height:20px;font-size:10px}
   .btn.lime{min-width:0}
   .buybar{flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px 16px;width:100%;max-width:360px;border-radius:18px}
@@ -372,6 +377,7 @@ footer{position:relative;z-index:5;padding:14vh 7vw 28px;overflow:hidden}
   #quiz,#aboutModal,#checkoutModal,#trackModal{padding:22px;border-radius:22px}
   #aboutModal h4,#checkoutModal h4,#trackModal h4,#quiz h4{font-size:24px}
   .f-top{gap:24px}
+  .wm{margin:5vh 0 4vh}
   .f-bot{justify-content:center;text-align:center}
 }
 /* stacked: glasses above, text below (phones, portrait tablets) */
@@ -849,9 +855,9 @@ function showPart(k){
 showPart(0);
 
 /* ================= THREE ================= */
-let renderer;try{renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:innerWidth>=760,alpha:true,powerPreference:'high-performance'});}catch(e){renderer=null;}
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){renderer=null;}
 if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.25:1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 renderer.localClippingEnabled=true;
 const scene=new THREE.Scene(),CAMZ=14;
@@ -944,14 +950,14 @@ function layoutZones(){
   Z[3]={l:wn.left+8,t:wn.top+44,r:wn.right-8,b:r.t-12};
   st=$('#colour .stick');r=rel(firstVis(st),st);
   Z[4]={l:12,t:navB,r:W-12,b:r.t-12};
-  ZONES=Z;heroCo=(Z[0].b-Z[0].t)>170&&W>340;
+  ZONES=Z;heroCo=(Z[0].b-Z[0].t)>170&&W>=520;
   const ppu=H/(2*halfH);
   Z.forEach((z,k)=>{const zw=Math.max(60,Math.min(z.r-z.l,(k===0||k===4)&&!stacked?W*.6:1e5)),zh=Math.max(40,z.b-z.t),cx=(z.l+z.r)/2,cy=(z.t+z.b)/2;
     const s=Math.min(zw*.9/(FOOT[k][0]*ppu),zh*.9/(FOOT[k][1]*ppu),k===3?2.2:1.35);
     KD[k].x=(cx-W/2)/(W/2);KD[k].y=(H/2-cy)/(H/2);KD[k].s=s;});
   const z2=Z[2],zw=z2.r-z2.l,zh=z2.b-z2.t;SPOT={x:(z2.l+z2.r)/2,y:(z2.t+z2.b)/2,r:clamp(Math.min(zw,zh)*.34,70,260)};
 }
-function resize(){W=innerWidth;H=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,W<760?1.25:1.5));renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
+function resize(){W=innerWidth;H=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
   halfH=CAMZ*Math.tan(THREE.MathUtils.degToRad(15));halfW=halfH*camera.aspect;mobile=W<760;measure();layoutZones();}
 addEventListener('resize',resize);resize();
 document.fonts&&document.fonts.ready.then(resize);addEventListener('load',resize);
@@ -1044,7 +1050,7 @@ function frame(){
     scanEl.style.transform=`translate(${top.x}px,${top.y}px)`;scanEl.style.height=(bot.y-top.y)+'px';}
   scanEl.style.opacity=scanOn;
   dims.forEach((d,j)=>{
-    const want=i===1?sstep(.12+j*.14,.3+j*.14,q)*(1-t):0;d.o=lerp(d.o,want,1-Math.exp(-dt*8));
+    const want=i===1&&!(mobile&&j===1)?sstep(.12+j*.14,.3+j*.14,q)*(1-t):0;d.o=lerp(d.o,want,1-Math.exp(-dt*8));
     if(d.o<.01){d.g.style.opacity=0;return;}
     const A1=proj(anchors[d.a]),B1=proj(anchors[d.b],tmp2),dx=B1.x-A1.x,dy=B1.y-A1.y,L=Math.hypot(dx,dy)||1,nx=-dy/L*7,ny=dx/L*7;
     const ex=A1.x+dx*d.o,ey=A1.y+dy*d.o;
